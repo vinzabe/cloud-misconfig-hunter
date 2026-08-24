@@ -1,0 +1,22 @@
+{
+  "resources": [
+    {"id": "bucket-public-logs", "type": "storage.bucket", "provider": "aws",
+     "exposure": "public",
+     "attributes": {"encryption": "false", "versioning": "false", "logging": "false"}},
+    {"id": "bucket-private-backups", "type": "storage.bucket", "provider": "aws",
+     "exposure": "public",
+     "attributes": {"encryption": "true", "versioning": "true"}},
+    {"id": "db-prod", "type": "db.instance", "provider": "aws",
+     "exposure": "public", "attributes": {"encryption": "false"}},
+    {"id": "web-01", "type": "compute.instance", "provider": "aws",
+     "exposure": "public", "attributes": {"open_ports": "22,443", "imdsv2": "false"}},
+    {"id": "admin-role", "type": "iam.role", "provider": "aws",
+     "exposure": "account", "attributes": {"actions": "*", "resources": "*"}},
+    {"id": "alice", "type": "iam.user", "provider": "aws", "exposure": "account",
+     "attributes": {"privileged": "true", "mfa": "false"}}
+  ],
+  "policies": [
+    {"id": "deny-public-backups", "effect": "deny", "principals": ["*"],
+     "targets": ["bucket-private-backups"]}
+  ]
+}
